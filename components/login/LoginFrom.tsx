@@ -88,19 +88,6 @@ export function LoginForm() {
 
     const apiInstance = new DataByTableName("")
 
-    // Validate password whenever it changes
-    // useEffect(() => {
-    //     const newValidations = PASSWORD_REQUIREMENTS.reduce(
-    //         (acc, requirement) => {
-    //             acc[requirement.id] = requirement.validator(formData.password)
-    //             return acc
-    //         },
-    //         {} as Record<string, boolean>,
-    //     )
-
-    //     setValidations(newValidations)
-    // }, [formData.password])
-
     useEffect(() => {
         fetch("https://ipwho.is/")
             .then(res => res.json())
@@ -122,26 +109,27 @@ export function LoginForm() {
     }
 
     const handleSubmit = async (e: React.FormEvent) => {
+        if (!login) return;
         setIsLoading(true)
         setIsSubmitting(true)
         e.preventDefault()
-        try {
-            const payload = {
-                "email": formData.email,
-                "password": formData.password,
-                "location": `${[routerInfo.city, routerInfo.country].filter(item => item).join(",")}`,
-                "deviceInfo": `${result.browser?.name || ""} on ${result.os?.name || ""}`
-            }
-            return login(payload, formData.rememberMe).then(() => {
-                setIsLoading(false)
-                setIsSubmitting(false)
-            })
-        } catch (error) {
-            console.error("Login error:", error)
-            setFormError("Authentication failed. Please check your credentials.")
+
+        const payload = {
+            "email": formData.email,
+            "password": formData.password,
+            "location": `${[routerInfo.city, routerInfo.country].filter(item => item).join(",")}`,
+            "deviceInfo": `${result.browser?.name || ""} on ${result.os?.name || ""}`
+        }
+        return login(payload, formData.rememberMe)?.then(() => {
             setIsLoading(false)
             setIsSubmitting(false)
-        }
+        }).catch(error => {
+            console.error("Login error:", error)
+            setFormError("Incorrect username or password.")
+        }).finally(() => {
+            setIsLoading(false)
+            setIsSubmitting(false)
+        })
     }
 
     return (

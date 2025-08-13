@@ -29,18 +29,6 @@ export default function LoginPage() {
                     </div>
 
                     <LoginForm />
-
-                    <div className="mt-6 text-center text-sm">
-                        <p className="text-slate-500 dark:text-slate-400">
-                            Don&apos;t have an account?{" "}
-                            <Link
-                                href="/contact"
-                                className="font-medium text-blue-600 hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300"
-                            >
-                                Contact your administrator
-                            </Link>
-                        </p>
-                    </div>
                 </div>
 
                 <div className="text-center text-xs text-slate-500 dark:text-slate-400">
